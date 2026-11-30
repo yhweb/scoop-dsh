@@ -22,13 +22,12 @@
     "installer": {
         "script": [
             "$installer = Join-Path $dir $fname",
-            "$dirArg = '/DIR=\"{0}\"' -f $dir",
-            "$p = Start-Process -FilePath $installer -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', $dirArg -Wait -PassThru",
-            "if ($p.ExitCode -ne 0) { abort \"TALYX installer failed with exit code $($p.ExitCode).\" }",
-            "if (!(Test-Path -LiteralPath (Join-Path $dir 'unins000.exe'))) { abort 'TALYX installer did not produce unins000.exe.' }",
+            "$argList = @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/SP-', ('/DIR=\"' + $dir + '\"'))",
+            "$proc = Start-Process -FilePath $installer -ArgumentList $argList -Wait -PassThru",
+            "if ($proc.ExitCode -ne 0) { abort \"TALYX installer failed with exit code $($proc.ExitCode).\" }",
+            "if (!(Test-Path \"$dir\\unins000.exe\")) { abort 'TALYX installer did not produce unins000.exe.' }",
             "Remove-Item $installer -Force",
-            "$own = @((Join-Path ([Environment]::GetFolderPath('Programs')) 'TALYX.lnk'), (Join-Path ([Environment]::GetFolderPath('Desktop') 'TALYX.lnk')))",
-            "foreach ($l in $own) { if (Test-Path -LiteralPath $l) { Remove-Item -LiteralPath $l -Force } }"
+            "foreach ($folder in @([Environment]::GetFolderPath('Programs'), [Environment]::GetFolderPath('Desktop'))) { $link = Join-Path $folder 'TALYX.lnk'; if (Test-Path -LiteralPath $link) { Remove-Item -LiteralPath $link -Force } }"
         ]
     },
     "uninstaller": {
