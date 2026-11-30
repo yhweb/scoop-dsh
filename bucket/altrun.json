@@ -45,6 +45,17 @@
     },
     "persist": [
         "Data",
-        "Scripts"
+        "Scripts",
+        "Themes"
+    ],
+    "pre_install": [
+        "$m = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('JHNuYXAgPSBKb2luLVBhdGggJHBlcnNpc3RfZGlyICdfYmFja3VwJwppZiAoVGVzdC1QYXRoIC1MaXRlcmFsUGF0aCAkcGVyc2lzdF9kaXIpIHsKICAgICR0byA9IEpvaW4tUGF0aCAkc25hcCAoR2V0LURhdGUgLUZvcm1hdCAneXl5eU1NZGQtSEhtbXNzJykKICAgIE5ldy1JdGVtIC1JdGVtVHlwZSBEaXJlY3RvcnkgLVBhdGggJHRvIC1Gb3JjZSB8IE91dC1OdWxsCiAgICBmb3JlYWNoICgkbiBpbiBAKCdEYXRhJywgJ1NjcmlwdHMnLCAnVGhlbWVzJykpIHsKICAgICAgICAkc3JjID0gSm9pbi1QYXRoICRwZXJzaXN0X2RpciAkbgogICAgICAgIGlmIChUZXN0LVBhdGggLUxpdGVyYWxQYXRoICRzcmMpIHsgQ29weS1JdGVtIC1MaXRlcmFsUGF0aCAkc3JjIC1EZXN0aW5hdGlvbiAoSm9pbi1QYXRoICR0byAkbikgLVJlY3Vyc2UgLUZvcmNlIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlIH0KICAgIH0KICAgIEdldC1DaGlsZEl0ZW0gLUxpdGVyYWxQYXRoICRzbmFwIC1EaXJlY3RvcnkgLUVycm9yQWN0aW9uIFNpbGVudGx5Q29udGludWUgfCBTb3J0LU9iamVjdCBOYW1lIC1EZXNjZW5kaW5nIHwgU2VsZWN0LU9iamVjdCAtU2tpcCAzIHwgUmVtb3ZlLUl0ZW0gLVJlY3Vyc2UgLUZvcmNlIC1FcnJvckFjdGlvbiBTaWxlbnRseUNvbnRpbnVlCn0='))",
+        "Invoke-Command ([scriptblock]::Create($m))",
+        "Remove-Variable m, b -ErrorAction SilentlyContinue"
+    ],
+    "post_install": [
+        "$m = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('Zm9yZWFjaCAoJG4gaW4gQCgnRGF0YScsICdTY3JpcHRzJykpIHsKICAgICRwID0gSm9pbi1QYXRoICRkaXIgJG4KICAgIGlmICgtbm90IChUZXN0LVBhdGggLUxpdGVyYWxQYXRoICRwKSkgeyBXcml0ZS1Ib3N0ICJhbHRydW46ICRuIG1pc3NpbmcgYWZ0ZXIgaW5zdGFsbCAtIHBlcnNpc3QgbWF5IGhhdmUgZmFpbGVkIiAtRm9yZWdyb3VuZENvbG9yIFllbGxvdyB9CiAgICBlbHNlaWYgKC1ub3QgKEdldC1JdGVtIC1MaXRlcmFsUGF0aCAkcCAtRm9yY2UpLkxpbmtUeXBlKSB7IFdyaXRlLUhvc3QgImFsdHJ1bjogJG4gaXMgbm90IGEganVuY3Rpb24gaW50byBwZXJzaXN0IiAtRm9yZWdyb3VuZENvbG9yIFllbGxvdyB9Cn0='))",
+        "Invoke-Command ([scriptblock]::Create($m))",
+        "Remove-Variable m, b -ErrorAction SilentlyContinue"
     ]
 }
