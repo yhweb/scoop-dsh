@@ -11,7 +11,8 @@
         "纯 portable：无安装器、无注册表、无需管理员权限，删目录即卸载",
         "配置存于 JSON 文件；剪贴板历史在 %LOCALAPPDATA%\\ALTRun，Scoop 不接管",
         "默认热键 Alt+Space（或 Alt+R）；Ctrl+, 打开首选项",
-        "应用自带在线更新；Scoop 安装的实例建议用 scoop update altrun 更新"
+        "应用自带在线更新；Scoop 安装的实例建议用 scoop update altrun 更新",
+        "注意：应用内「检查更新」会把新版解压进 Scoop 版本目录，与 scoop 版本记录不一致；建议在设置里关掉自动检查（General.CheckForUpdates=0），统一用 scoop update altrun"
     ],
     "architecture": {
         "64bit": {
@@ -42,5 +43,8 @@
             }
         }
     },
-    "persist": "Data\\ALTRun.json;Data\\AppIndex.json;Data\\Knowledge.json;Data\\Usage.json;Data\\Update.json;Scripts"
+    "persist": [
+        "Data",
+        "Scripts"
+    ]
 }
