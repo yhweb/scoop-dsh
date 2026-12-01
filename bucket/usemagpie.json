@@ -1,5 +1,5 @@
 {
-    "version": "0.1.5235",
+    "version": "0.1.5320",
     "description": "Magpie — one local gateway (127.0.0.1:3425) that switches the model for every AI agent (Claude Code, Codex, Gemini CLI, Cursor, dsh and many more). This package installs both the Magpie desktop app and the magpie CLI.",
     "homepage": "https://usemagpie.ai",
     "license": "MIT",
@@ -12,12 +12,12 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/yetone/magpie-releases/releases/download/v0.1.5235/magpie-windows-amd64.exe",
-                "https://github.com/yetone/magpie-releases/releases/download/v0.1.5235/magpie-cli-windows-amd64.exe"
+                "https://github.com/yetone/magpie-releases/releases/download/v0.1.5320/magpie-windows-amd64.exe",
+                "https://github.com/yetone/magpie-releases/releases/download/v0.1.5320/magpie-cli-windows-amd64.exe"
             ],
             "hash": [
-                "235f8a4ddc759a451eeaf05b0992d9886b6493b53846063a5199f4c54763b476",
-                "dd4f8ad9beee126b4bb2d04e7f354ff6abda4096c4b51bc84c3ed770f6de2ae0"
+                "e81fd74333f13cf1549b61a1dfebe5b843a410929dd6c825469b10494434767a",
+                "dacc43914763acf4e3aed9ab4f93d2da66680098fa9e601bc6c1b65144566869"
             ],
             "bin": [
                 [
@@ -39,12 +39,12 @@
         },
         "arm64": {
             "url": [
-                "https://github.com/yetone/magpie-releases/releases/download/v0.1.5235/magpie-windows-arm64.exe",
-                "https://github.com/yetone/magpie-releases/releases/download/v0.1.5235/magpie-cli-windows-arm64.exe"
+                "https://github.com/yetone/magpie-releases/releases/download/v0.1.5320/magpie-windows-arm64.exe",
+                "https://github.com/yetone/magpie-releases/releases/download/v0.1.5320/magpie-cli-windows-arm64.exe"
             ],
             "hash": [
-                "c7ddff3cfcdf7591bd3b6a9f24df34108a983adfd6c375d43965e1c890d42804",
-                "7c59e866496742d970c4781c534f2c2e79affc6d20d765ce3bb3791db356ce91"
+                "f40a8b2e502b7ee0c0b735060088d2f5de74547a688559c860b9e42e610f3a51",
+                "e76b9df1a8181ce0ce38ce338b7e128d6e18eff51884568073dbdea31845e4b2"
             ],
             "bin": [
                 [
