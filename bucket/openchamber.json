@@ -1,6 +1,6 @@
 {
     "##": "Windows x64/arm64 only. Upstream ships an electron-builder NSIS installer (oneClick, no portable zip); this manifest extracts the embedded app-*.7z payload out of $PLUGINSDIR instead of running the installer, so nothing is written outside the scoop app dir and no admin rights are needed.",
-    "version": "2.8.1",
+    "version": "2.8.2",
     "description": "OpenChamber —— 面向 AI 编程的智能体开发环境（Agentic Development Environment，基于 OpenCode 的桌面端）",
     "homepage": "https://openchamber.dev",
     "license": {
@@ -14,12 +14,12 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/openchamber/openchamber/releases/download/v2.8.1/OpenChamber-2.8.1-win-x64.exe#/dl.7z",
-            "hash": "sha512:c85f7b5400d0591735b66dbbfcb3ccaea4372d0fe023e5c5f28968ceafcd91d5c921eeccd5c5c6024115f3108dc6c78365df6e3bc7e308f1223641ebef74ea07"
+            "url": "https://github.com/openchamber/openchamber/releases/download/v2.8.2/OpenChamber-2.8.2-win-x64.exe#/dl.7z",
+            "hash": "65894499bcf8867e2fd895eb54d8a0a49272335d0f1ad10e3fc87e412819bbb1"
         },
         "arm64": {
-            "url": "https://github.com/openchamber/openchamber/releases/download/v2.8.1/OpenChamber-2.8.1-win-arm64.exe#/dl.7z",
-            "hash": "sha512:1b033d95746e20238b04cfaa38ad2058d925b231705d0b2219a7b0af8b1674edf340e0d4b75e667b905225a029acd0c474589e81b886626a513209022c15bce1"
+            "url": "https://github.com/openchamber/openchamber/releases/download/v2.8.2/OpenChamber-2.8.2-win-arm64.exe#/dl.7z",
+            "hash": "a3ef1900680f6affcb2ed4a1f1358b3f3840cf6a505b5ba679a04056c25db1f1"
         }
     },
     "installer": {
