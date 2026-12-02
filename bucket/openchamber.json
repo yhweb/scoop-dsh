@@ -16,10 +16,6 @@
         "64bit": {
             "url": "https://github.com/openchamber/openchamber/releases/download/v2.8.2/OpenChamber-2.8.2-win-x64.exe#/dl.7z",
             "hash": "65894499bcf8867e2fd895eb54d8a0a49272335d0f1ad10e3fc87e412819bbb1"
-        },
-        "arm64": {
-            "url": "https://github.com/openchamber/openchamber/releases/download/v2.8.2/OpenChamber-2.8.2-win-arm64.exe#/dl.7z",
-            "hash": "a3ef1900680f6affcb2ed4a1f1358b3f3840cf6a505b5ba679a04056c25db1f1"
         }
     },
     "installer": {
@@ -44,13 +40,6 @@
                 "url": "https://github.com/openchamber/openchamber/releases/download/v$version/OpenChamber-$version-win-x64.exe#/dl.7z",
                 "hash": {
                     "url": "$baseurl/latest.yml",
-                    "regex": "sha512:\\s+$base64"
-                }
-            },
-            "arm64": {
-                "url": "https://github.com/openchamber/openchamber/releases/download/v$version/OpenChamber-$version-win-arm64.exe#/dl.7z",
-                "hash": {
-                    "url": "$baseurl/latest-arm64.yml",
                     "regex": "sha512:\\s+$base64"
                 }
             }
