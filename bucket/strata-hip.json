@@ -20,11 +20,11 @@
         "64bit": {
             "url": [
                 "https://github.com/Niko1221/Strata/releases/download/v0.2.28/strata-control-0.1.75.2-windows-x86_64.zip",
-                "https://github.com/Niko1221/Strata/releases/download/v0.2.28/strata-engine-0.1.73-windows-x86_64-hip-rdna3.tar.gz"
+                "https://github.com/Niko1221/Strata/releases/download/v0.2.28/strata-q4-lite-0.1.75.1-windows-x86_64-hip-rdna3.tar.gz"
             ],
             "hash": [
                 "dbdf09a219a4bd9268a260120a38e49bd502fc1d3633a83bb60361e9c67c46f1",
-                "55bd55a729fa67bde219ad9d8ac291d5169f38830e293ec09b9911983004c245"
+                "3be8beba02ca523f817de81324531a0455dceea4c2b7e07280332379507e0ff1"
             ]
         }
     },
