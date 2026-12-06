@@ -1,6 +1,6 @@
 {
     "##": "Inno Setup 6.7 installer, silent install straight into the Scoop version dir (/DIR=$dir). The installer honours /NOICONS only partially: it still drops 'Ghost Downloader.lnk' into the user Programs folder, so that leftover is removed afterwards and the Scoop-managed shortcut (Scoop Apps) is the single entry point. Removal delegates to the bundled unins000.exe.",
-    "version": "4.6.4",
+    "version": "4.6.5",
     "description": "Ghost Downloader 3 — 多线程/多任务下载器（Python + PySide6/Qt 6 图形界面），支持 HTTP/磁力/BT、浏览器扩展接管、多协议下载与插件式功能包",
     "homepage": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
     "license": {
@@ -15,8 +15,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.4/Ghost-Downloader-v4.6.4-Windows-x86_64-Setup.exe",
-            "hash": "128797ec364a8f46edcb5888a7d69162794dde34de5fc0cf5bbf5883b8fe046a"
+            "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3/releases/download/v4.6.5/Ghost-Downloader-v4.6.5-Windows-x86_64-Setup.exe",
+            "hash": "b8935d5e38d8c4265955f26f7a0cdb6623ed3f2a3fa04d045903f039415c29de"
         }
     },
     "installer": {
