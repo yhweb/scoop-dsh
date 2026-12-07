@@ -1,0 +1,50 @@
+{
+    "##": "Windows x64 only. Upstream ships a single electron-builder NSIS oneClick installer (AnythingLLMDesktop.exe); this manifest extracts the embedded app-64.7z payload out of $PLUGINSDIR instead of running the installer, so nothing is written outside the scoop app dir and no admin rights are needed.",
+    "version": "1.20.0",
+    "description": "AnythingLLM —— 全栈 AI 应用：内置 RAG 文档知识库、多工作区、多模型提供商（OpenAI/Ollama/LM Studio 等）与智能体、聊天 UI，可本地完全离线运行（Mintplex Labs）",
+    "homepage": "https://github.com/Mintplex-Labs/anything-llm",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/Mintplex-Labs/anything-llm/blob/master/LICENSE"
+    },
+    "notes": [
+        "上游只发 electron-builder NSIS 安装器，本 manifest 直接抽出内嵌的 app-64.7z 载荷解包，不跑安装器、不写注册表、不需要管理员权限",
+        "配置与向量库由程序自己保存在 %APPDATA%\\anythingllm-desktop，Scoop 不接管，升级与卸载都不会动它",
+        "请在应用内关掉自带自动更新，改用 scoop update anythingllm",
+        "上游另有 Arm64 Windows / macOS / Linux AppImage / Docker 版本，本清单按约定只收 Windows x64"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Mintplex-Labs/anything-llm/releases/download/v1.20.0/AnythingLLMDesktop.exe#/dl.7z",
+            "hash": "sha512:7b8aadbbc1b3355c4e1ac4a71ee9c90c4cfce2abe9eb5790545072ae8f033e123e96c296f16e018e28b2463fd2ed1453e40353c5de6ea71fe43001d42830b962"
+        }
+    },
+    "installer": {
+        "script": [
+            "Get-Item -Path \"$dir\\`$PLUGINSDIR\\app*.7z\" | Expand-7zipArchive -DestinationPath \"$dir\" -Removal",
+            "Expand-7zipArchive -Path \"$dir\\resources\\backend.7z\" -DestinationPath \"$dir\\resources\\backend\" -Removal",
+            "Remove-Item -Path \"$dir\\`$*\", \"$dir\\Unintall*\" -Recurse -Force -ErrorAction SilentlyContinue"
+        ]
+    },
+    "shortcuts": [
+        [
+            "AnythingLLM.exe",
+            "AnythingLLM"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/Mintplex-Labs/anything-llm/releases.atom",
+        "regex": "releases/tag/v([\\d.]+)\""
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Mintplex-Labs/anything-llm/releases/download/v$version/AnythingLLMDesktop.exe#/dl.7z",
+                "hash": {
+                    "url": "https://api.github.com/repos/Mintplex-Labs/anything-llm/releases/tags/v$version",
+                    "regex": "\"name\":\\s*\"AnythingLLMDesktop\\.exe\"[\\s\\S]*?\"digest\":\\s*\"sha256:([0-9a-f]{64})\""
+                }
+            }
+        }
+    }
+}
