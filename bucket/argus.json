@@ -1,6 +1,6 @@
 {
     "##": "Argus —— 快速、现代、信息丰富的 Windows 任务管理器（Rust / GPUI Kit 原生界面）。上游提供安装版（写 Program Files、需管理员）与免安装单文件版；本清单收录免安装版，直接落到 Scoop 目录，不写系统盘、不需提权。设置与历史数据由程序写用户目录，升级不受影响。checkver 用 releases.atom 覆盖稳定版 tag；测试版通道（beta.json）不纳入。",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "description": "Argus —— 快速、现代、信息丰富的 Windows 任务管理器（免安装单文件版，x64 / ARM64 原生）",
     "homepage": "https://argustask.com/",
     "license": {
@@ -14,8 +14,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.7.0/Argus_0.7.0_x64.exe",
-            "hash": "aab5684c060dbc1b5c0b484f1f2ffd3f479a34a2e5abd0d725035f9f32ccd4a6",
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.8.0/Argus_0.8.0_x64.exe",
+            "hash": "cb58ed8061b9457cd30c8088fac00eba2efef4f2d23942c8344169c26aae993b",
             "bin": [
                 [
                     "Argus_0.7.0_x64.exe",
