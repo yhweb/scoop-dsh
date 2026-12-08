@@ -18,7 +18,7 @@
             "hash": "cb58ed8061b9457cd30c8088fac00eba2efef4f2d23942c8344169c26aae993b",
             "bin": [
                 [
-                    "Argus_0.7.0_x64.exe",
+                    "Argus_0.8.0_x64.exe",
                     "argus"
                 ]
             ]
@@ -31,7 +31,8 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64.exe"
+                "url": "https://github.com/Ray-lea/Argus/releases/download/v$version/Argus_$version_x64.exe",
+                "bin": [["Argus_$version_x64.exe", "argus"]]
             }
         }
     }
