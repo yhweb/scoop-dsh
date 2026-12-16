@@ -1,6 +1,6 @@
 {
     "##": "Windows 版上游只提供 electron-builder 的 NSIS 安装包（无 portable zip）。本清单不走安装器：pre_install 用 scoop 自带的 7-Zip 先解出安装包内层的 app-64.7z 再平铺到 $dir，得到与安装器完全一致的可移植布局，不写注册表、不建开始菜单/桌面快捷方式。post_install 再从 npmmirror 补装 server payload 缺失的 @shikijs/* 包（上游 issue #897）：需要补哪些包与版本从 shiki 自身 package.json 的 dependencies 推导，用 tar --strip-components 1 展开（npm 包内层是 package/ 前缀），校验 exports['.'] 指向的入口文件确实存在，已完好则跳过，无网络只告警不中断。",
-    "version": "0.9.0",
+    "version": "0.9.1",
     "description": "LearnHarness（学习型 Agent Harness，Electron 桌面端 + 本地 Next.js 服务）",
     "homepage": "https://learnharness.ai",
     "license": {
@@ -15,8 +15,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/amosblomqvist/learnharness/releases/download/v0.9.0/LearnHarness-0.9.0-x64-setup.exe",
-            "hash": "553841e13468a21a054cc03da3b330912fe446a525468838bf627c06aecd8296"
+            "url": "https://github.com/amosblomqvist/learnharness/releases/download/v0.9.1/LearnHarness-0.9.1-x64-setup.exe",
+            "hash": "4dbca96396d2fc56e288fec997d30653df753f053e6dedde7a167f676357cb9e"
         }
     },
     "pre_install": [
