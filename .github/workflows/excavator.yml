@@ -3,8 +3,11 @@ name: Excavator
 on:
   workflow_dispatch:
   schedule:
-    # run every 4 hours
-    - cron: '20 */4 * * *'
+    # GitHub occasionally drops a scheduled event. Redundant crons spread
+    # across the day so one drop never leaves the bucket stale for long.
+    - cron: '20 */4 * * *'   # every 4 hours, minute 20 (original)
+    - cron: '5 */2 * * *'    # every 2 hours, minute 5  (redundant)
+    - cron: '35 */6 * * *'   # every 6 hours, minute 35 (redundant)
 
 permissions:
   contents: write
