@@ -1,6 +1,6 @@
 {
     "##": "Inno Setup installer (installer/*.iss); installed silently with /DIR into the scoop dir, removed via unins000.exe.",
-    "version": "1.6.2",
+    "version": "1.6.3",
     "description": "Windows 桌面整理工具（开源，桌面图标分区归类）",
     "homepage": "https://github.com/Tianyu199509/DeskBox",
     "license": {
@@ -13,8 +13,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Tianyu199509/DeskBox/releases/download/v1.6.2/DeskBox_Setup_1.6.2_x64.exe",
-            "hash": "b23dbbe0e9cc84e1efda8f6a916bfafef4a8922f044c3363c55c86a0a9f4f600"
+            "url": "https://github.com/Tianyu199509/DeskBox/releases/download/v1.6.3/DeskBox_Setup_1.6.3_x64.exe",
+            "hash": "0b2d5479394eed7fca915911868df1caef84f9bf97f750bf517da9dbc6fd7038"
         }
     },
     "installer": {
