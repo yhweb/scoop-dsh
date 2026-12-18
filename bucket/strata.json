@@ -1,6 +1,6 @@
 {
     "##": "Strata 桌面版官方 Windows 安装包（NSIS setup.exe，用户级安装）。release tag 为 v<version>，默认资产名 Strata-<version>-windows-x64-setup.exe；安装包不含推理引擎，首次启动时由应用按显卡下载。",
-    "version": "0.2.33",
+    "version": "0.2.34",
     "description": "Strata 桌面应用（本地 AI 聊天与编码预览，官方 Windows 安装包）",
     "homepage": "https://github.com/Niko1221/Strata",
     "license": {
@@ -16,8 +16,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.33/Strata-0.2.33-windows-x64-setup.exe",
-            "hash": "fcbc6924f6ae786aef53d9fc398abc31dad40c3b3571aeaf46fdf5585ec4db17"
+            "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.34/Strata-0.2.34-windows-x64-setup.exe",
+            "hash": "fed079fb50131d6e96654a50648bc5dc18c7d3dd854b5df823032df44901466b"
         }
     },
     "installer": {
