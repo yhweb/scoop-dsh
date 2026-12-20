@@ -1,6 +1,6 @@
 {
-    "##": "Upstream dropped the version from the Windows asset name at v2.8.3 (MiniDock_v<ver>.exe -> MiniDock.exe). The download keeps a #/MiniDock.exe fragment so the installed file name stays stable; autoupdate uses that constant asset name and Scoop reads the sha256 from the GitHub API asset digest.",
-    "version": "2.8.5",
+    "##": "Upstream restored versioned Windows asset names at v2.9.7 (MiniDock-<version>.exe). A #/MiniDock.exe URL fragment keeps the installed file name stable; autoupdate tracks the versioned asset and reads sha256 from the GitHub expanded-assets digest. Scoop's hash extraction uses PowerShell -match without Singleline, so the hash regex uses a character class that also matches newlines.",
+    "version": "2.9.7",
     "description": "极简 dock 栏 —— 专注 Windows 端的桌面 dock 软件",
     "homepage": "https://github.com/wang01116/MiniDock",
     "license": {
@@ -13,8 +13,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/wang01116/MiniDock/releases/download/v2.8.5/MiniDock.exe#/MiniDock.exe",
-            "hash": "7848b619a6159b57f71a236c20f4870cf9aae9d0c01b208ef9b3ca28a00723f5"
+            "url": "https://github.com/wang01116/MiniDock/releases/download/v2.9.7/MiniDock-2.9.7.exe#/MiniDock.exe",
+            "hash": "0cbc1a465c233105eabcb87a59e7044f896edd763371d88c72004ac9e9c6ab09"
         }
     },
     "bin": "MiniDock.exe",
@@ -31,8 +31,12 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/wang01116/MiniDock/releases/download/v$version/MiniDock.exe#/MiniDock.exe"
+                "url": "https://github.com/wang01116/MiniDock/releases/download/v$version/MiniDock-$version.exe#/MiniDock.exe"
             }
+        },
+        "hash": {
+            "url": "https://github.com/wang01116/MiniDock/releases/expanded_assets/v$version",
+            "regex": "MiniDock-$version\\.exe</span>[\\s\\S]*?sha256:([0-9a-f]{64})"
         }
     }
 }
