@@ -7,6 +7,7 @@ on:
     paths:
       - 'bucket/**'
       - 'scripts/scoop-bucket-guard.ps1'
+      - 'scripts/scoop-bucket-autoupdate-dryrun.ps1'
       - '.github/workflows/guard.yml'
   schedule:
     # every 6 hours, offset from the excavator (which runs at */4)
@@ -35,3 +36,18 @@ jobs:
           SCOOP_HOME: ${{ github.workspace }}\scoop_core
         run: |
           ./my_bucket/scripts/scoop-bucket-guard.ps1 -BucketDir ./my_bucket/bucket -FormOnly
+      - name: Check upstream via real checkver
+        shell: pwsh
+        env:
+          SCOOP_HOME: ${{ github.workspace }}\scoop_core
+          SCOOP_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # dsh stable channel has no current upstream release (only -next tags); tracked separately
+          ./my_bucket/scripts/scoop-bucket-guard.ps1 -BucketDir ./my_bucket/bucket -SkipForm -NoFailOutdated -SkipApp dsh
+      - name: Autoupdate dry-run (checkver.script manifests)
+        shell: pwsh
+        env:
+          SCOOP_HOME: ${{ github.workspace }}\scoop_core
+          SCOOP_GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ./my_bucket/scripts/scoop-bucket-autoupdate-dryrun.ps1 -BucketDir ./my_bucket/bucket

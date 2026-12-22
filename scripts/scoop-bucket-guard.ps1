@@ -20,6 +20,10 @@
   Skip the shape lint; sync only.
 .PARAMETER FormOnly
   Shape lint only; fully offline, never runs checkver.
+.PARAMETER NoFailOutdated
+  Report outdated manifests but do not fail the run (used by CI so a pending bump is informational, not a red build).
+.PARAMETER SkipApp
+  Exclude named manifests from this run (e.g. a channel whose upstream stopped publishing).
 .EXAMPLE
   powershell -File scoop-bucket-guard.ps1
 .EXAMPLE
@@ -31,7 +35,9 @@ param(
   [string[]]$App,
   [switch]$Fix,
   [switch]$SkipForm,
-  [switch]$FormOnly
+  [switch]$FormOnly,
+  [switch]$NoFailOutdated,
+  [string[]]$SkipApp
 )
 
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch { }
@@ -133,10 +139,12 @@ if (-not $FormOnly -and -not (Test-Path -LiteralPath $script:Checkver)) {
 
 if ($App) { $names = $App }
 else { $names = Get-ChildItem -LiteralPath $script:BucketDir -Filter *.json -File | ForEach-Object { $_.BaseName } | Sort-Object }
+if ($SkipApp) { $names = @($names | Where-Object { $_ -notin $SkipApp }) }
 
 $outdated = New-Object System.Collections.ArrayList
 $errors = New-Object System.Collections.ArrayList
 $formIssues = New-Object System.Collections.ArrayList
+$rateLimited = New-Object System.Collections.ArrayList
 $checked = 0
 
 foreach ($n in $names) {
@@ -148,18 +156,24 @@ foreach ($n in $names) {
     continue
   }
   $text = Invoke-Checkver $n
-  $isOutdated = $text -match 'autoupdate available'
-  $hasError = ($text -match '(?m)^\s*ERROR') -or ($text -match 'EXCEPTION') -or
-    ($text -match 'Could not') -or ($text -match "couldn't match") -or ($text -match 'is not valid') -or
-    ($text -match '\(404\)') -or ($text -match '\u672a\u627e\u5230')
+  if ($text -match 'rate limit exceeded') {
+    [void]$rateLimited.Add($n)
+    # checkver prints a follow-up 'URL ... is not valid' after the 403; skip this app entirely
+    continue
+  }
+  $clean = $text
+  $isOutdated = $clean -match 'autoupdate available'
+  $hasError = ($clean -match '(?m)^\s*ERROR') -or ($clean -match 'EXCEPTION') -or
+    ($clean -match 'Could not') -or ($clean -match "couldn't match") -or ($clean -match 'is not valid') -or
+    ($clean -match '\(404\)') -or ($clean -match '\u672a\u627e\u5230')
   if ($isOutdated) {
-    $line = (@($text -split '\r?\n') | Where-Object { $_ -match 'scoop version is' } | Select-Object -First 1)
+    $line = (@($clean -split '\r?\n') | Where-Object { $_ -match 'scoop version is' } | Select-Object -First 1)
     if (-not $line) { $line = 'version differs' }
     [void]$outdated.Add($n + '  ' + ([string]$line).Trim())
   }
   if ($hasError) {
-    $e = (@($text -split '\r?\n') | Where-Object { $_ -match 'ERROR|Exception|Could not' } | Select-Object -First 1)
-    [void]$errors.Add($n + '  ' + ([string]$e).Trim())
+    $e = (@($clean -split '\r?\n') | Where-Object { $_ -match 'ERROR|Exception|Could not' } | Select-Object -First 1)
+    [void]$errors.Add($n + '  ' + ([string]$e))
   }
   if (-not $SkipForm) {
     foreach ($i in (Test-ManifestForm $file)) { [void]$formIssues.Add($n + ': ' + [string]$i) }
@@ -182,6 +196,7 @@ if ($formIssues.Count -gt 0) {
   Write-Host '[shape] patterns that break or no-op autoupdate:' -ForegroundColor Magenta
   foreach ($x in $formIssues) { Write-Host ('  - ' + $x) }
 }
+if ($rateLimited.Count -gt 0) { Write-Host ('[ratelimit] skipped GitHub API checkver (not a schema error): ' + ($rateLimited -join ', ')) -ForegroundColor DarkYellow }
 
 if ($Fix) {
   $targets = New-Object System.Collections.ArrayList
@@ -193,12 +208,12 @@ if ($Fix) {
       Write-Host ('  -> ' + $n)
       $r = Invoke-Checkver $n -Update
       if ($r -match 'ERROR|EXCEPTION|Could not|couldn''t match|is not valid') {
-        $e = (@($r -split '\r?\n') | Where-Object { $_ -match 'ERROR|Exception|Could not' } | Select-Object -First 1)
-        Write-Host ('     FAIL: ' + ([string]$e).Trim()) -ForegroundColor Red
+      $e = (@($r -split '\r?\n') | Where-Object { $_ -match 'ERROR|Exception|Could not' } | Select-Object -First 1)
+      Write-Host ('     FAIL: ' + ([string]$e)) -ForegroundColor Red
       } else { Write-Host '     OK' -ForegroundColor Green }
     }
   }
 }
 
-if ($outdated.Count -gt 0 -or $errors.Count -gt 0 -or $formIssues.Count -gt 0) { exit 1 }
+if (($outdated.Count -gt 0 -and -not $NoFailOutdated) -or $errors.Count -gt 0 -or $formIssues.Count -gt 0) { exit 1 }
 exit 0
