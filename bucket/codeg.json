@@ -1,6 +1,6 @@
 {
     "##": "Tauri desktop app (NSIS installer). Silent install /S /D=$dir; removal delegates to Tauri NSIS uninstaller. App data lives in %APPDATA%\\codeg, not managed by Scoop.",
-    "version": "0.58.2",
+    "version": "0.59.0",
     "description": "Codeg —— 多智能体协作编码工作台：一个界面聚合 Claude Code/Codex/OpenCode/Pi/Grok 等 20+ 智能体会话，支持会话迁移、@ 委派、后台待办、Git 工作树与仓库面板",
     "homepage": "https://github.com/spacering-net/codeg",
     "license": {
@@ -14,8 +14,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/spacering-net/codeg/releases/download/v0.58.2/codeg_0.58.2_x64-setup.exe",
-            "hash": "d54ccf55b7615912db21634a83f80555932d7334ea5ba1432901b8769c5a7586"
+            "url": "https://github.com/spacering-net/codeg/releases/download/v0.59.0/codeg_0.59.0_x64-setup.exe",
+            "hash": "dc1d1dad35f1c18ba574dfd13955be0889234fee26d078b5f323cc716b7621de"
         }
     },
     "installer": {
