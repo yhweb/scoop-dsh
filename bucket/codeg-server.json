@@ -1,6 +1,6 @@
 {
     "##": "Headless self-hosted server (zip): codeg-server.exe / codeg-cli.exe / codeg-mcp.exe + web/. Zip asset name has no version; URL path carries the tag.",
-    "version": "0.58.2",
+    "version": "0.59.0",
     "description": "Codeg 自托管服务器 —— 无界面运行，用任意浏览器访问多智能体协作工作台；含 codeg-server / codeg-cli / codeg-mcp 三个可执行文件",
     "homepage": "https://github.com/spacering-net/codeg",
     "license": {
@@ -14,8 +14,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/spacering-net/codeg/releases/download/v0.58.2/codeg-server-windows-x64.zip",
-            "hash": "fa25fc770bb7011fe75ab172c03e5f9a70a1688ff62fe9a17d7957c738e0ba3e"
+            "url": "https://github.com/spacering-net/codeg/releases/download/v0.59.0/codeg-server-windows-x64.zip",
+            "hash": "6dfa0550b5d47ce377e6142198780faaaa8eb16dbf40a49821f700927246bb6d"
         }
     },
     "extract_dir": "codeg-server-windows-x64",
