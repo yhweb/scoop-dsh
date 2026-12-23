@@ -1,5 +1,5 @@
 {
-    "version": "0.1.7217",
+    "version": "0.1.7254",
     "description": "Magpie — one local gateway (127.0.0.1:3425) that switches the model for every AI agent (Claude Code, Codex, Gemini CLI, Cursor, dsh and many more). This package installs both the Magpie desktop app and the magpie CLI.",
     "homepage": "https://usemagpie.ai",
     "license": "MIT",
@@ -13,12 +13,12 @@
     "architecture": {
         "64bit": {
             "url": [
-                "https://github.com/yetone/magpie-releases/releases/download/v0.1.7217/magpie-windows-amd64.exe",
-                "https://github.com/yetone/magpie-releases/releases/download/v0.1.7217/magpie-cli-windows-amd64.exe"
+                "https://github.com/yetone/magpie-releases/releases/download/v0.1.7254/magpie-windows-amd64.exe",
+                "https://github.com/yetone/magpie-releases/releases/download/v0.1.7254/magpie-cli-windows-amd64.exe"
             ],
             "hash": [
-                "db67b5931e5e1d50749edbccd2ee0e0286706da09dcf8f75ef6593fef8503a45",
-                "553ceab250cb4561d322c65b5444f75cd46c76d8ed7a22dad1e80aa417f38c42"
+                "324128fba0e14b43c4fc3fd5af8f586ce48edcdb1126377ebc0f523d4e697497",
+                "4fea72289f83c03dd4caf4438a2428130f7cc4681188bed4dd6d63209ffe4f79"
             ],
             "bin": [
                 [
