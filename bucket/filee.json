@@ -1,0 +1,40 @@
+{
+    "version": "2.8.0",
+    "description": "Filee —— 离线 C# 格式转换神器（快捷键轮盘直转 300+ 格式，免装 Office，MIT）",
+    "homepage": "https://github.com/KnifeLemon/Filee",
+    "license": {
+        "identifier": "MIT",
+        "url": "https://github.com/KnifeLemon/Filee/blob/main/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/KnifeLemon/Filee/releases/download/v2.8.0/Filee-2.8.0-win-Portable.zip",
+            "hash": "e065718e82a939eb547234567bcb9ded4016a3e9204d7c801c553403f8d625f4"
+        }
+    },
+    "bin": [
+        "Filee.exe",
+        "filee-cli.exe"
+    ],
+    "shortcuts": [
+        [
+            "Filee.exe",
+            "Filee"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/KnifeLemon/Filee/releases.atom",
+        "regex": "releases/tag/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/KnifeLemon/Filee/releases/download/v$version/Filee-$version-win-Portable.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/KnifeLemon/Filee/releases/download/v$version/Filee-$version-SHA256SUMS.txt",
+            "regex": "([0-9a-f]{64})\\s+Filee-[\\d.]+-win-Portable\\.zip"
+        }
+    }
+}

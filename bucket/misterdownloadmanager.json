@@ -1,0 +1,43 @@
+{
+    "version": "0.6.1",
+    "description": "Mister Download Manager —— 纯 Rust 净室重写的跨平台高速下载器（替代 IDM，永久免费，GPL-3.0）",
+    "homepage": "https://github.com/anefzaoui/misterdownloadmanager",
+    "license": {
+        "identifier": "GPL-3.0-only",
+        "url": "https://github.com/anefzaoui/misterdownloadmanager/blob/main/LICENSE"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v0.6.1/MisterDownloadManager-0.6.1-portable.zip",
+            "hash": "75773fb74ca20b32b4a9e93ba78b358c8af4c5744f09605d946db48a1f991d75"
+        }
+    },
+    "bin": [
+        "misterdownloadmanager.exe",
+        "misterdownloadmanager-cli.exe"
+    ],
+    "shortcuts": [
+        [
+            "misterdownloadmanager.exe",
+            "Mister Download Manager"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/anefzaoui/misterdownloadmanager/releases.atom",
+        "regex": "releases/tag/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/MisterDownloadManager-$version-portable.zip"
+            }
+        },
+        "hash": {
+            "url": "https://github.com/anefzaoui/misterdownloadmanager/releases/download/v$version/SHA256SUMS.txt",
+            "regex": "([0-9a-f]{64})\\s+MisterDownloadManager-[\\d.]+-portable\\.zip"
+        }
+    },
+    "post_install": [
+        "$src = Join-Path $dir (\"MisterDownloadManager-\" + $version + \"-portable\"); if (Test-Path $src) { Get-ChildItem -LiteralPath $src -Force | Move-Item -Destination $dir -Force; Remove-Item -LiteralPath $src -Recurse -Force }"
+    ]
+}
