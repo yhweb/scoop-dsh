@@ -1,5 +1,5 @@
 {
-    "version": "2.0.2",
+    "version": "2.0.3",
     "description": "GPU 加速终端与一体化远程工作区（Rust，支持 SSH/SFTP/容器，内置 31 个可开关插件）",
     "homepage": "https://pawsh.larou.io",
     "license": {
@@ -12,8 +12,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/laolarou726/Pawsh/releases/download/v2.0.2/Pawsh-2.0.2-windows-x86_64.zip",
-            "hash": "68afb2ae7829a7a6a42cf6b67bf079bf8f0852b3606b32502d50af503588ee9f"
+            "url": "https://github.com/laolarou726/Pawsh/releases/download/v2.0.3/Pawsh-2.0.3-windows-x86_64.zip",
+            "hash": "69230131a04876b278774ff848b007c08eb1c107b4f2071073e2a400822f4aed"
         }
     },
     "bin": "pawsh.exe",
