@@ -1,5 +1,5 @@
 {
-    "version": "0.15.1",
+    "version": "0.15.2",
     "description": "Arke —— Rust + GPUI 显卡直出文件管理器（永不卡顿，单 EXE 便携，AGPL-3.0）",
     "homepage": "https://github.com/Koimsurai/Arke",
     "license": {
@@ -12,8 +12,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.1/arke.exe",
-            "hash": "abe23d5d836e31b0ac812c280d40ada60827bd49b9b0e19e9eea515c04f5513d"
+            "url": "https://github.com/Koimsurai/Arke/releases/download/v0.15.2/arke.exe",
+            "hash": "76e37c4e9deba407470cc51fe8dad23609e622340f9c1f2379cfb150fdb2aa03"
         }
     },
     "bin": "arke.exe",
