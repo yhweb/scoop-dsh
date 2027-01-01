@@ -1,6 +1,6 @@
 {
     "##": "electron-builder NSIS installer; silent install into $dir, removal via the bundled 'Uninstall AIRI.exe'.",
-    "version": "0.17.2",
+    "version": "0.17.3",
     "description": "AI 虚拟角色桌面伴侣（AIRI）",
     "homepage": "https://github.com/moeru-ai/airi",
     "license": {
@@ -13,8 +13,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/moeru-ai/airi/releases/download/v0.17.2/AIRI-0.17.2-windows-x64-setup.exe",
-            "hash": "9d3a37930c5cc3fe9f63d6e1eb64936f3c96a4baa2ed4cd869c1d6e7b6295148"
+            "url": "https://github.com/moeru-ai/airi/releases/download/v0.17.3/AIRI-0.17.3-windows-x64-setup.exe",
+            "hash": "6e7cffd9ea7b8683f3b894b096532a94b7420b7f763e59a42eebb2a4f49643b1"
         }
     },
     "installer": {
